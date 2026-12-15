@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f2">
+
+<title>For Aisha, With Love — Maestro ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --rose: #d86f78;
+    --deep: #783d4a;
+    --ink: #49363a;
+    --cream: #fff8f5;
+    --pink: #f9e4e3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .18;
+    background-image: radial-gradient(#d98c91 .7px, transparent .7px);
+    background-size: 18px 18px;
+    z-index: -1;
+}
+
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+    color: #fff;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    letter-spacing: .04em;
+}
+
+.nav-note {
+    font-size: .78rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .9;
+}
+
+.hero {
+    min-height: 92vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 110px 22px 90px;
+    position: relative;
+    color: white;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(93,42,55,.78),
+        rgba(198,104,116,.65)
+    ),
+    radial-gradient(
+        ellipse at 20% 20%,
+        #f7b8ad,
+        #9b5266 60%,
+        #4e3448
+    );
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    background:
+    radial-gradient(circle at 15% 25%, white 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 18%, white 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 78%, white 0 1px, transparent 2px);
+    background-size: 130px 130px;
+}
+
+.hero-inner {
+    max-width: 780px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .25em;
+    font-size: .72rem;
+    font-weight: 700;
+    opacity: .85;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(3.1rem, 8vw, 6.6rem);
+    line-height: 1.02;
+    margin: 25px 0 22px;
+}
+
+h1 em {
+    font-weight: 500;
+    color: #ffd9d4;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.8;
+    max-width: 590px;
+    margin: 0 auto 32px;
+    color: #fff0ed;
+}
+
+.btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 15px 25px;
+    background: #fff8f5;
+    color: var(--deep);
+    font: 700 .9rem 'DM Sans';
+    cursor: pointer;
+    box-shadow: 0 10px 30px #351c2833;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px #351c2844;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: .75;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.center {
+    text-align: center;
+}
+
+.kicker {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    color: var(--deep);
+    margin: 14px 0 18px;
+}
+
+.intro {
+    max-width: 670px;
+    margin: 0 auto;
+    color: #7e686c;
+    line-height: 1.9;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    gap: 16px;
+    margin: 42px auto 0;
+    align-items: center;
+}
+
+.gallery figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #f4e5e2;
+    box-shadow: 0 14px 35px #7c485018;
+}
+
+.gallery img {
+    width: 100%;
+    height: 360px;
+    display: block;
+    object-fit: cover;
+    filter: saturate(.86);
+}
+
+.gallery figure:nth-child(2) img {
+    height: 440px;
+}
+
+.gallery figcaption {
+    padding: 12px 10px;
+    font: italic 1rem 'Playfair Display', serif;
+    color: var(--deep);
+}
+
+.date-pill {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 16px;
+    border: 1px solid #ffffff70;
+    border-radius: 999px;
+    font-size: .82rem;
+    letter-spacing: .08em;
+    color: #fff5f2;
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 48px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #f4e5e2;
+    border-radius: 22px;
+    padding: 30px 25px;
+    box-shadow: 0 12px 35px #7c48500b;
+}
+
+.card .icon {
+    font-size: 1.8rem;
+}
+
+.card h3 {
+    font-size: 1.45rem;
+    color: var(--deep);
+    margin: 15px 0 9px;
+}
+
+.card p {
+    color: #816d70;
+    line-height: 1.75;
+    font-size: .94rem;
+    margin: 0;
+}
+
+.letter-wrap {
+    background: linear-gradient(135deg, #f8e7e4, #fff3ee);
+    border-radius: 30px;
+    padding: clamp(28px, 6vw, 65px);
+    position: relative;
+    overflow: hidden;
+}
+
+.letter-wrap:after {
+    content: "♡";
+    position: absolute;
+    right: 25px;
+    top: -35px;
+    font: 13rem 'Playfair Display';
+    color: #d88c9020;
+}
+
+.letter {
+    max-width: 720px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.letter p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2vw, 1.32rem);
+    line-height: 1.95;
+    color: #684d53;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--rose);
+    margin-top: 25px;
+}
+
+.timeline {
+    max-width: 720px;
+    margin: 45px auto 0;
+    position: relative;
+}
+
+.timeline:before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 8px;
+    bottom: 10px;
+    width: 2px;
+    background: #edc7c5;
+}
+
+.moment {
+    display: flex;
+    gap: 22px;
+    margin: 0 0 27px;
+    position: relative;
+}
+
+.dot {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid #edc7c5;
+    z-index: 1;
+}
+
+.moment-box {
+    background: #fff;
+    border: 1px solid #f3e5e2;
+    border-radius: 18px;
+    padding: 20px 23px;
+    flex: 1;
+}
+
+.moment-box h3 {
+    margin: 0 0 7px;
+    color: var(--deep);
+    font-size: 1.25rem;
+}
+
+.moment-box p {
+    margin: 0;
+    color: #806d70;
+    line-height: 1.7;
+    font-size: .94rem;
+}
+
+.love-note {
+    background: #70424f;
+    color: #fff;
+    border-radius: 30px;
+    padding: 65px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.love-note h2 {
+    color: #fff;
+}
+
+.love-note p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    line-height: 1.9;
+    color: #f8e7e6;
+}
+
+.love-note .btn {
+    background: #ffe4df;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px 55px;
+    color: #987f83;
+    font-size: .83rem;
+}
+
+footer span {
+    color: var(--rose);
+}
+
+#surprise {
+    display: none;
+    margin: 25px auto 0;
+    max-width: 600px;
+    padding: 24px;
+    background: #fff8f5;
+    border-radius: 18px;
+    color: var(--deep);
+    line-height: 1.8;
+    animation: pop .45s ease;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.float {
+    position: fixed;
+    bottom: -30px;
+    font-size: 18px;
+    pointer-events: none;
+    animation: rise 5s linear forwards;
+    z-index: 10;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:700px) {
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .gallery figure:nth-child(2) {
+        grid-column: 1/-1;
+        grid-row: 1;
+    }
+
+    .gallery img {
+        height: 240px;
+    }
+
+    .gallery figure:nth-child(2) img {
+        height: 340px;
+    }
+
+    .promise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 72px 0;
+    }
+
+    .nav-note {
+        display: none;
+    }
+
+    .hero {
+        min-height: 88vh;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Maestro & Aisha ♡</div>
+    <div class="nav-note">our little love story</div>
+</nav>
+
+<header class="hero">
+
+    <div class="hero-inner">
+
+        <div class="eyebrow">
+            For my beautiful Aisha
+        </div>
+
+        <h1>
+            Since you came along,<br>
+            <em>life feels sweeter.</em>
+        </h1>
+
+        <p>
+            From Maestro, with all my heart.
+            A little place to celebrate us, our memories,
+            and every adventure still waiting for us.
+        </p>
+
+        <div class="date-pill">
+            OUR STORY BEGAN · 17 FEBRUARY 2026
+        </div>
+
+        <br><br>
+
+        <button class="btn"
+        onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">
+
+            Open your love letter ♡
+
+        </button>
+
+    </div>
+
+    <div class="scroll">
+        A little more love below ↓
+    </div>
+
+</header>
+
+<main>
+
+<section class="section center">
+
+    <div class="kicker">
+        Maestro + Aisha
+    </div>
+
+    <h2>
+        Our story, our favourite adventure.
+    </h2>
+
+    <p class="intro">
+        Since 17 February 2026, we have been making our own little world —
+        filled with going out, travelling, laughter, new places,
+        and memories that mean so much.
+
+        We are still writing our story,
+        and I am grateful for every chapter with you.
+    </p>
+
+    <div class="gallery">
+
+        <figure>
+            <img src="/static/assets/aisha-portrait-1.webp"
+                 alt="Aisha smiling">
+
+            <figcaption>
+                That beautiful smile of yours ♡
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="/static/assets/us-together.webp"
+                 alt="Maestro and Aisha together">
+
+            <figcaption>
+                My favourite place is beside you.
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img src="/static/assets/aisha-portrait-2.webp"
+                 alt="Aisha dressed up">
+
+            <figcaption>
+                Simply, wonderfully you.
+            </figcaption>
+        </figure>
+
+    </div>
+
+    <div class="promise-grid">
+
+        <article class="card">
+
+            <div class="icon">🌷</div>
+
+            <h3>
+                Thank you for growing with me
+            </h3>
+
+            <p>
+                Every day gives us another chance to understand
+                each other better. I love seeing our story unfold,
+                one memory at a time.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icon">🤍</div>
+
+            <h3>
+                My loyalty is intentional
+            </h3>
+
+            <p>
+                Aisha, I want you to feel secure in my love.
+                I choose honesty, faithfulness, respect, and consistency —
+                not just in words, but in how I show up for you.
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <div class="icon">✨</div>
+
+            <h3>
+                You make life sweeter
+            </h3>
+
+            <p>
+                From our outings to the places we explore together,
+                you make ordinary days feel special
+                and every journey worth taking.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="section" id="letter">
+
+    <div class="letter-wrap">
+
+        <div class="letter">
+
+            <div class="kicker">
+                Something from my heart
+            </div>
+
+            <h2>
+                My Aisha, this is for you.
+            </h2>
+
+            <p>
+                Aisha, I hope you never question how much you mean to me.
+                Since 17 February 2026, you have become such a beautiful
+                part of my life.
+
+                I treasure our conversations, our laughter, our outings,
+                our travels, and all the little moments that make
+                this story ours.
+            </p>
+
+            <p>
+                Thank you for being you and for sharing this journey
+                with me. Every time we go somewhere together,
+                discover a new place, or simply enjoy each other's company,
+                I am reminded how lucky I am to have you beside me.
+
+                I never want to take your heart for granted.
+            </p>
+
+            <p>
+                I can't promise that every day will be perfect.
+                But I can promise to keep showing up with honesty,
+                respect, loyalty, affection, and the willingness
+                to keep choosing us.
+
+                I want my actions to make you feel
+                as loved as my words say you are.
+            </p>
+
+            <p>
+                Here's to more dates, more trips, more spontaneous plans,
+                more beautiful places, more laughter,
+                and countless memories still ahead of us.
+
+                I want us to keep growing, learning,
+                and choosing each other through every chapter.
+            </p>
+
+            <p>
+                You're not just my favourite notification.
+                You're my favourite person to do life with. ❤️
+            </p>
+
+            <div class="signature">
+                Forever yours, Maestro ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section center">
+
+    <div class="kicker">
+        Since 17 February 2026
+    </div>
+
+    <h2>
+        Our memories so far.
+    </h2>
+
+    <p class="intro">
+        From the day we began to the places we have explored,
+        every chapter is another reason I am glad our paths crossed.
+    </p>
+
+    <div class="timeline">
+
+        <div class="moment">
+
+            <div class="dot">♡</div>
+
+            <div class="moment-box">
+
+                <h3>
+                    17 February 2026 — The beginning
+                </h3>
+
+                <p>
+                    The day our story officially began.
+                    A date that will always have a special place in my heart.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="moment">
+
+            <div class="dot">☀</div>
+
+            <div class="moment-box">
+
+                <h3>
+                    Our dates & going out
+                </h3>
+
+                <p>
+                    Getting dressed up, stepping out together,
+                    sharing smiles, and turning simple plans
+                    into memories I want to keep.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="moment">
+
+            <div class="dot">🌱</div>
+
+            <div class="moment-box">
+
+                <h3>
+                    Our travels & adventures
+                </h3>
+
+                <p>
+                    Exploring places together, enjoying the journey,
+                    and collecting moments that make our story
+                    even more special.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="moment">
+
+            <div class="dot">∞</div>
+
+            <div class="moment-box">
+
+                <h3>
+                    Everything still ahead
+                </h3>
+
+                <p>
+                    More destinations, more dates, more laughter,
+                    and a future filled with love, loyalty,
+                    and beautiful memories.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="love-note">
+
+        <div class="kicker" style="color:#f5c5c1">
+            One last thing…
+        </div>
+
+        <h2>
+            A tiny reminder for your heart, Aisha.
+        </h2>
+
+        <p>
+            On the days you feel tired, unsure, or less than amazing,
+            come back to this: you are appreciated,
+            you are cherished, and you are worth the effort.
+
+            I am grateful for you — not just for what you do,
+            but for who you are.
+        </p>
+
+        <button class="btn" onclick="reveal()">
+            Psst… tap for a secret 💌
+        </button>
+
+        <div id="surprise">
+
+            If I could send you one thing right now,
+            it would be a hug that lasts a little longer than usual,
+            a kiss on your forehead, and a reminder that my heart
+            is very, very happy it found you.
+
+            I love you, sweetheart. ♡
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    Made with <span>♥</span> by Maestro, for Aisha.
+
+    <br><br>
+
+    Since 17 February 2026 —
+    and for all the chapters still to come.
+
+</footer>
+
+<script>
+
+function reveal() {
+
+    const box = document.getElementById('surprise');
+
+    box.style.display = 'block';
+
+    for (let i = 0; i < 18; i++) {
+
+        setTimeout(() => {
+
+            const h = document.createElement('div');
+
+            h.className = 'float';
+
+            h.textContent = ['♡', '♥', '✦', '💕'][
+                Math.floor(Math.random() * 4)
+            ];
+
+            h.style.left = Math.random() * 100 + 'vw';
+
+            h.style.animationDuration =
+                (3 + Math.random() * 3) + 's';
+
+            document.body.appendChild(h);
+
+            setTimeout(() => h.remove(), 6000);
+
+        }, i * 90);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
